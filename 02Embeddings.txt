@@ -1,0 +1,48 @@
+What are embeddings?
+A vector embedding is a mathematical representation of words, sentences or even images.
+For example, the word "cat" can have a vector embedding that can look something like this:
+[34, 21, 7.5]
+So this is the computer's way of making sense of the word "cat"
+Basically each of these numbers can represent a certain aspect of the word "cat", like
+"small", "furry", etc.
+
+Examples:
+Cat - [34, 8, 7.5]
+Kitten - [33, 8, 2]
+Elephant - [2, 62, 2]
+Dog - [47, 8, 2]
+Each number in the vector embedding is called a dimension.
+Words with similar semantic meaning tend to have dimensions that are closer to each
+other.
+In other words, when a word's vector embedding is mapped in a multi-dimensi geal
+spot where "cat" exists will be closer to where the word "kitten" exists
+
+Even though we only see 3 dimensions in each vector embedding, in reality, popular embedding
+models like OpenAI's "text-embedding-3-large" transform text to upto 3,072 dimensions in each
+vector embedding
+Note that if we embed a small word like "cat" or a large paragraph, we always get one vector
+embedding output that has 3072 dimensions.
+Advantage of using higher dimensional embedding models is, it captures more semantic
+information about the text passage. Downside is, it is slightly more expensive to embed as well as
+store
+
+Popular Embedding Models
+There are many embedding model providers out there, but let's focus on the most popular ones
+you'll encounter:
+OpenAI (Most Popular Choice):
+- text-embedding-3-small: 1536 dimensions (default) - Great for most use cases (Can reduce to: 512,
+1024, or any size ≤1536)
+- text-embedding-3-large: 3072 dimensions (default) - Best performance, but costs more (Can reduce
+to: 256, 512, 1024, 1536, or any size ≤3072)
+- Both models let you reduce dimensions to save storage costs without losing much quality
+Other Notable Players:
+- Cohere: Strong multilingual support, good for international applications
+- Voyage AI: Often performs well in benchmarks
+Mistral: Open source option that's been showing impressive results
+
+
+Vector DB definition:
+A database built to store all the vector embeddings is considered a vector database.
+To store the vectors, we can use:
+- Specialised Vector Databases - Pinecone, Weaviate, ChromaDB, FAISS
+- Regular SQL Database - offers structured data storage and retrieval

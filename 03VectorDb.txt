@@ -1,0 +1,22 @@
+Vector DB definition:
+A database built to store all the vector embeddings is considered a vector database.
+To store the vectors, we can use:
+- Specialised Vector Databases - Pinecone, Weaviate, ChromaDB, FAISS
+- Regular SQL Database - offers structured data storage and retrieval
+
+
+Consistency is key:
+You MUST use the same embedding model for both your documents AND your user queries.
+Think of embeddings like different languages. If you embed your documents using
+text-embedding-3-small but embed user queries using text-embedding-3-large, they literally can't
+understand each other
+* Pull up for precise seekil
+Even within the same model, you must use the exact same dimensions everywh
+For example: If you embed your documents using text-embedding-3-large with
+you MUST also embed user queries with text-embedding-3-large at exactly 153%
+
+Pick 1 Embedding model at the start and stick with it throughout your entire RAG pipeline. If you want to
+switch later, you'll need to re-embed ALL your documents.
+
+
+https://youtu.be/LK-OyelN9MU?si=cFaGrhL-RzEj0NGP

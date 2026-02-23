@@ -1,0 +1,41 @@
+Retrieval Augmented Generation (RAGs)
+
+Definition:
+RAGs is a method where we combine LLMs with a retrieval system.
+This retrieval system can search through vast sources of external information - like documents,
+databases, or knowledge bases whenever the LLM needs additional knowledge to give you better
+answers
+At the same time, it also makes sure the LLM is not overloaded with bigger prompts
+
+Real-world example:
+
+Let's say you're working at a company with 100s of internal documents (like policy guidelines,
+technical specs, customer support documents, etc)
+Now, if you have a question that could be answered by one of these documents, it would be
+unrealistic to dump all 100 files into the LLM and ask that question
+It is unrealistic because LLMs have a "context window", meaning, a limited number of information it
+can process at a given time.
+But with LLM + RAGs, this process can be streamlined.
+So the next time when you have a question, you can just ask the RAG system in simple English and it
+retrieves the most relevant info from those documents and uses it to give you an accurate answer
+
+Context Window : A limit that can process a limited number of tokens at a time.
+1 token = 1 word
+
+What are tokens?
+
+In the context of language models, a token is a unit of text that the LLM model processes.
+Tokens can be as short as one character or as long as one word, depending on the language
+and structure of the text
+For example, the word "hello" is one token, while the phrase "I'm" is typically broken down
+into two tokens: "I" and 'm."
+Understanding tokens are crucial because LLMs have a limit on how many tokens they can
+handle at once, referred to as the "context window."
+This means that if we have a PDF that's 10 million tokens long, we can't feed it to the model
+in one go.
+
+For example, let's say we have a PDF that's 10 million tokens long. If we try to feed it to the
+model in one go, it will likely run out of memory and crash. To avoid this, we need to break
+the PDF into smaller chunks and feed them to the model one at a time.
+
+The context window is a limit on how many tokens the model can process at once.
